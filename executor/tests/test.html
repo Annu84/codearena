@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Test Code Runner</h2>
+  <textarea id="code" rows="5" cols="50">a, b = input().split()
+print(int(a) + int(b))</textarea><br>
+  <input id="input" value="2 3" /><br>
+  <button onclick="run()">Run Code</button>
+  <pre id="result">Waiting for you to click Run...</pre>
+
+  <script>
+    async function run() {
+      const code = document.getElementById("code").value;
+      const input = document.getElementById("input").value;
+      const resultEl = document.getElementById("result");
+
+      resultEl.textContent = "Submitting...";
+
+      const response = await fetch("http://localhost:3000/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, input, problemId: 1 })
+      });
+
+      const { jobId } = await response.json();
+      resultEl.textContent = `Job ${jobId} queued. Waiting for result...`;
+
+      pollForResult(jobId);
+    }
+
+    async function pollForResult(jobId) {
+      const resultEl = document.getElementById("result");
+
+      const interval = setInterval(async () => {
+        const res = await fetch(`http://localhost:3000/status/${jobId}`);
+        const data = await res.json();
+
+        if (data.state === "completed") {
+          clearInterval(interval);
+          resultEl.textContent = JSON.stringify(data.result, null, 2);
+        } else if (data.state === "failed") {
+          clearInterval(interval);
+          resultEl.textContent = "Job failed: " + JSON.stringify(data, null, 2);
+        } else {
+          resultEl.textContent = `Status: ${data.state}...`;
+        }
+      }, 500);
+    }
+  </script>
+</body>
+</html>
