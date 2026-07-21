@@ -57,11 +57,11 @@ function ProblemDetail() {
   }
 
   const verdictStyle = {
-    Accepted: { color: '#3fb950', background: 'rgba(63,185,80,0.12)' },
-    'Wrong Answer': { color: '#f85149', background: 'rgba(248,81,73,0.12)' },
-    'Runtime Error': { color: '#d29922', background: 'rgba(210,153,34,0.12)' },
-    Error: { color: '#f85149', background: 'rgba(248,81,73,0.12)' },
-    'Rate Limited': { color: '#d29922', background: 'rgba(210,153,34,0.12)' },
+    Accepted: { color: '#a3be8c', background: 'rgba(63,185,80,0.12)' },
+    'Wrong Answer': { color: '#bf616a', background: 'rgba(248,81,73,0.12)' },
+    'Runtime Error': { color: '#ebcb8b', background: 'rgba(210,153,34,0.12)' },
+    Error: { color: '#bf616a', background: 'rgba(248,81,73,0.12)' },
+    'Rate Limited': { color: '#ebcb8b', background: 'rgba(210,153,34,0.12)' },
   }
 
   if (!problem) {
@@ -119,7 +119,7 @@ function ProblemDetail() {
               disabled={submitting}
               style={{
                 padding: '10px 28px', background: submitting ? '#3a3a3a' : 'var(--accent)',
-                color: '#0d1117', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem',
+                color: '#2e3440', border: 'none', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem',
               }}
             >
               {submitting ? 'Running...' : 'Submit'}

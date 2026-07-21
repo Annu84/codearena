@@ -32,7 +32,7 @@ function Auth({ mode }) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0d1117', color: '#e6edf3' }}>
+    <div style={{ minHeight: '100vh', background: '#2e3440', color: '#eceff4' }}>
       <Navbar />
       <div style={{ maxWidth: '360px', margin: '80px auto', padding: '0 24px' }}>
         <h1 style={{ fontSize: '1.4rem', marginBottom: '24px' }}>
@@ -63,21 +63,21 @@ function Auth({ mode }) {
             style={inputStyle}
           />
 
-          {error && <p style={{ color: '#f85149', fontSize: '0.85rem' }}>{error}</p>}
+          {error && <p style={{ color: '#bf616a', fontSize: '0.85rem' }}>{error}</p>}
 
           <button type="submit" style={{
-            padding: '10px', background: '#ffb454', color: '#0d1117',
+            padding: '10px', background: '#88c0d0', color: '#2e3440',
             border: 'none', borderRadius: '8px', fontWeight: 700, marginTop: '8px',
           }}>
             {isSignup ? 'Sign Up' : 'Log In'}
           </button>
         </form>
 
-        <p style={{ marginTop: '16px', fontSize: '0.85rem', color: '#8b949e' }}>
+        <p style={{ marginTop: '16px', fontSize: '0.85rem', color: '#9099ab' }}>
           {isSignup ? (
-            <>Already have an account? <Link to="/login" style={{ color: '#ffb454' }}>Log in</Link></>
+            <>Already have an account? <Link to="/login" style={{ color: '#88c0d0' }}>Log in</Link></>
           ) : (
-            <>Don't have an account? <Link to="/signup" style={{ color: '#ffb454' }}>Sign up</Link></>
+            <>Don't have an account? <Link to="/signup" style={{ color: '#88c0d0' }}>Sign up</Link></>
           )}
         </p>
       </div>
@@ -86,8 +86,8 @@ function Auth({ mode }) {
 }
 
 const inputStyle = {
-  padding: '10px 12px', background: '#161b22', border: '1px solid #2a2f3a',
-  color: '#e6edf3', borderRadius: '6px', fontSize: '0.9rem',
+  padding: '10px 12px', background: '#3b4252', border: '1px solid #4c566a',
+  color: '#eceff4', borderRadius: '6px', fontSize: '0.9rem',
 }
 
 export default Auth

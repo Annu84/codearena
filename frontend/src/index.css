@@ -3,16 +3,16 @@
 }
 
 :root {
-  --bg: #0d1117;
-  --surface: #161b22;
+  --bg: #2e3440;
+  --surface: #3b4252;
   --surface-hover: #1c2229;
-  --border: #2a2f3a;
-  --text: #e6edf3;
-  --text-dim: #8b949e;
-  --accent: #ffb454;
-  --success: #3fb950;
-  --error: #f85149;
-  --warning: #d29922;
+  --border: #4c566a;
+  --text: #eceff4;
+  --text-dim: #9099ab;
+  --accent: #88c0d0;
+  --success: #a3be8c;
+  --error: #bf616a;
+  --warning: #ebcb8b;
 }
 
 html, body, #root {
