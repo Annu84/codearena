@@ -1,5 +1,5 @@
 const fs = require("fs");
-const pool = require("../01_database_connection");
+const pool = require("../01_database_collection");
 
 async function setup() {
   try {

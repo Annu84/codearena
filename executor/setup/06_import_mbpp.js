@@ -1,8 +1,8 @@
 const fs = require("fs");
-const pool = require("../01_database_connection");
+const pool = require("../01_database_collection");
 
 async function importMBPP(limit = 50) {
-  const lines = fs.readFileSync("./mbpp.jsonl", "utf8").trim().split("\n");
+  const lines = fs.readFileSync("../mbpp.jsonl", "utf8").trim().split("\n");
 
   console.log(`Total problems in file: ${lines.length}`);
   console.log(`Importing first ${limit} problems...`);
