@@ -12,7 +12,7 @@ function MySubmissions() {
   useEffect(() => {
     const token = localStorage.getItem('token')
 
-    axios.get('http://localhost:3000/my-submissions', {
+    axios.get(`${import.meta.env.VITE_API_URL}/my-submissions`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(response => {

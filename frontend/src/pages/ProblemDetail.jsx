@@ -13,7 +13,7 @@ function ProblemDetail() {
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/problems/${id}`)
+    axios.get(`${import.meta.env.VITE_API_URL}/problems/${id}`)
       .then(response => setProblem(response.data))
       .catch(err => console.error('Failed to fetch problem:', err))
   }, [id])
@@ -26,7 +26,7 @@ function ProblemDetail() {
 
     try {
       const response = await axios.post(
-        'http://localhost:3000/run',
+        `${import.meta.env.VITE_API_URL}/run`,
         { code, input, problemId: id },
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -43,7 +43,7 @@ function ProblemDetail() {
 
   function pollForResult(jobId) {
     const interval = setInterval(async () => {
-      const res = await axios.get(`http://localhost:3000/status/${jobId}`)
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/status/${jobId}`)
       if (res.data.state === 'completed') {
         clearInterval(interval)
         setResult(res.data.result)

@@ -12,7 +12,7 @@ function ProblemList() {
   const [page, setPage] = useState(1)
 
   useEffect(() => {
-    axios.get('http://localhost:3000/problems')
+    axios.get(`${import.meta.env.VITE_API_URL}/problems`)
       .then(response => {
         setProblems(response.data)
         setLoading(false)

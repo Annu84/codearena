@@ -18,10 +18,10 @@ function Auth({ mode }) {
 
     try {
       if (isSignup) {
-        await axios.post('http://localhost:3000/signup', { username, email, password })
+        await axios.post(`${import.meta.env.VITE_API_URL}/signup`, { username, email, password })
         navigate('/login')
       } else {
-        const response = await axios.post('http://localhost:3000/login', { email, password })
+        const response = await axios.post(`${import.meta.env.VITE_API_URL}/login`, { email, password })
         localStorage.setItem('token', response.data.token)
         localStorage.setItem('username', response.data.user.username)
         navigate('/')
