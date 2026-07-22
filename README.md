@@ -5,6 +5,18 @@ A full-stack online code judge platform — write code, submit it against real t
 # Demo
 ![CodeArena Demo](./demo.gif)
 
+# Live Demo
+https://codearena-ypg2.onrender.com
+
+Note on the live demo: the code execution feature (sandboxed Docker execution) requires a background worker process and Docker access, which free-tier hosting platforms don't support for security reasons. Everything else — browsing problems, signup/login, viewing problem descriptions, submission history — is fully live and functional. The full experience, including live code execution and verdicts, is demonstrated in the GIF below and works completely when run locally (see Running Locally below).
+
+Feature	               Live on Render	       Local (with Docker)
+Browse 974 problems	       ✅	                     ✅
+Signup / Login	           ✅	                     ✅
+Submission history	       ✅	                     ✅
+Code editor (Monaco)	     ✅	                     ✅
+Code execution & verdicts	 ❌ (see note above)	   ✅
+
 ## Features
 
 - **Secure code execution** — user-submitted code runs inside isolated Docker containers with no network access, memory/CPU limits, and enforced timeouts
